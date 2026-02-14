@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Us</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Poppins', sans-serif;
+}
+
+body{
+overflow:hidden;
+background: radial-gradient(circle at center,#111 0%,#000 60%);
+color:white;
+animation: breathe 6s infinite ease-in-out;
+}
+
+@keyframes breathe{
+0%{background-color:#000;}
+50%{background-color:#0a0a0a;}
+100%{background-color:#000;}
+}
+
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:60px;
+opacity:0;
+pointer-events:none;
+transition:1s;
+}
+
+.active{
+opacity:1;
+pointer-events:auto;
+}
+
+h1{
+font-size:70px;
+color:#ff4da6;
+text-shadow:0 0 30px #ff1a8c;
+margin-bottom:30px;
+}
+
+p{
+font-size:26px;
+max-width:1200px;
+line-height:2;
+}
+
+button{
+margin-top:50px;
+padding:20px 60px;
+font-size:24px;
+border:none;
+border-radius:50px;
+background:#ff1a8c;
+color:white;
+cursor:pointer;
+transition:0.4s;
+}
+
+button:hover{
+transform:scale(1.1);
+box-shadow:0 0 30px #ff4da6;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+color:#ff3399;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+to{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+/* POPUPS */
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:#111;
+border:2px solid #ff1a8c;
+padding:50px;
+width:85%;
+max-width:900px;
+border-radius:25px;
+box-shadow:0 0 50px #ff1a8c;
+transition:0.5s;
+z-index:100;
+text-align:center;
+}
+
+.popup.active{
+transform:translate(-50%,-50%) scale(1);
+}
+
+.popup h2{
+font-size:45px;
+color:#ff66cc;
+margin-bottom:20px;
+}
+
+.popup p{
+font-size:24px;
+}
+
+.final{
+font-size:90px;
+color:#ff1a8c;
+text-shadow:0 0 60px #ff4da6;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.07);}
+100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 20+ MASSIVE PAGES -->
+
+<div class="page active">
+<h1>Before This Night Ends</h1>
+<p>
+Valentine’s might be ending…  
+but what I feel for you doesn’t follow clocks.  
+It doesn’t fade at midnight.  
+It doesn’t shrink when the day changes.  
+It only grows.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<h1>You.</h1>
+<p>
+You are not temporary.  
+You are not random.  
+You are not “just someone.”  
+You are my favorite person in this entire world.
+</p>
+<button onclick="showPopup(0)">Open This</button>
+</div>
+
+<div class="page">
+<h1>Your Voice</h1>
+<p>
+When you sang for me…  
+I swear something inside me shifted.  
+It wasn’t just sound.  
+It wasn’t just words.  
+It was you.  
+Soft. Real. Vulnerable.  
+And I adored every second of it.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<h1>Your Paragraph</h1>
+<p>
+The paragraph you made for me?  
+I read it again.  
+And again.  
+And again.  
+Because knowing you took time to express yourself for me  
+means more than I can ever explain.
+</p>
+<button onclick="showPopup(1)">Another Letter</button>
+</div>
+
+<div class="page">
+<h1>Your Poems</h1>
+<p>
+You don’t just write poems.  
+You create emotion.  
+You take feelings and turn them into something alive.  
+And the fact that you chose to write them for me?  
+That means everything.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<h1>This Is The Long One</h1>
+<p>
+I adored the way you sang.  
+I adored how your voice softened at certain words.  
+I adored the paragraph you wrote just for me.  
+I adored the poems you made for me.  
+I adored your effort.  
+I adored your honesty.  
+I adored the way you try.  
+I adored the way you care.  
+I adored everything about you.  
+
+And I will never stop loving you.  
+Not when things are easy.  
+Not when things are hard.  
+Not when distance tries to test us.  
+Not when time moves forward.  
+
+I’m saying all this because I want you to feel loved.  
+Deeply loved.  
+Unconditionally loved.  
+Loudly loved.  
+
+If giving my entire heart is what it takes for you to feel secure and adored,  
+then I would give it without hesitation.  
+Again. And again. And again.  
+
+Because loving you is not something I do halfway.  
+It is something I do completely.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<!-- EXTRA MASSIVE PAGES -->
+
+<div class="page">
+<h1>I Choose You</h1>
+<p>
+Every day.  
+Every mood.  
+Every version of you.  
+I choose you.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<h1>I’m Not Leaving</h1>
+<p>
+Not when it’s inconvenient.  
+Not when it’s difficult.  
+Not when it’s quiet.  
+I am here.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<h1>You Matter</h1>
+<p>
+Your feelings matter.  
+Your thoughts matter.  
+Your fears matter.  
+Your dreams matter.  
+You matter.
+</p>
+<button onclick="next()">Next</button>
+</div>
+
+<div class="page">
+<h1>No Expiration</h1>
+<p>
+There is no countdown on my love for you.  
+There is no limit.  
+There is no finish line.
+</p>
+<button onclick="next()">Final</button>
+</div>
+
+<div class="page">
+<h1 class="final">Forever.</h1>
+<p style="font-size:30px;margin-top:30px;">
+I love you.  
+And I always will.
+</p>
+</div>
+
+<!-- POPUPS -->
+
+<div class="popup" id="popup0">
+<h2>Read This Slowly</h2>
+<p>
+You don’t even realize how much light you bring into my life.  
+You changed me.  
+In the best way possible.
+</p>
+<button onclick="closePopup(0)">Close</button>
+</div>
+
+<div class="popup" id="popup1">
+<h2>One More Thing</h2>
+<p>
+You are loved more than you think.  
+More than you see.  
+More than you realize.
+</p>
+<button onclick="closePopup(1)">Close</button>
+</div>
+
+<script>
+let pages=document.querySelectorAll(".page");
+let current=0;
+
+function next(){
+pages[current].classList.remove("active");
+current++;
+if(current<pages.length){
+pages[current].classList.add("active");
+}
+}
+
+function showPopup(id){
+document.getElementById("popup"+id).classList.add("active");
+}
+
+function closePopup(id){
+document.getElementById("popup"+id).classList.remove("active");
+next();
+}
+
+function createHeart(){
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*4+4)+"s";
+heart.style.fontSize=(Math.random()*35+20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},8000);
+}
+setInterval(createHeart,500);
+</script>
+
+</body>
+</html>
